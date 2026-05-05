@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tryout Soal Asli CPNS 2026 - Almahya</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React & ReactDOM CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel untuk JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Custom Icon Component for CDN version
+        const Icon = ({ name, className = "w-6 h-6" }) => {
+            useEffect(() => {
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
+            }, []);
+            return <i data-lucide={name} className={className}></i>;
+        };
+
+        const App = () => {
+            const [timeLeft, setTimeLeft] = useState({ hours: 2, minutes: 45, seconds: 30 });
+
+            useEffect(() => {
+                const timer = setInterval(() => {
+                    setTimeLeft(prev => {
+                        if (prev.seconds > 0) return { ...prev, seconds: prev.seconds - 1 };
+                        if (prev.minutes > 0) return { ...prev, minutes: prev.minutes - 1, seconds: 59 };
+                        if (prev.hours > 0) return { ...prev, hours: prev.hours - 1, minutes: 59, seconds: 59 };
+                        return prev;
+                    });
+                }, 1000);
+                return () => clearInterval(timer);
+            }, []);
+
+            const features = [
+                { icon: "book-open", title: "Soal Asli 2020-2024", desc: "Pelajari pola soal asli dari tahun-tahun sebelumnya untuk akurasi belajar." },
+                { icon: "users", title: "Sesuai FR Terbaru", desc: "Materi disusun berdasarkan Field Report (FR) ujian CPNS paling update." },
+                { icon: "star", title: "Pembahasan Lengkap", desc: "Bukan sekadar kunci jawaban, tapi penjelasan konsep sampai tuntas." },
+                { icon: "clock", title: "Simulasi Real-Time", desc: "Uji kemampuanmu dengan sistem simulasi yang mirip aslinya." }
+            ];
+
+            return (
+                <div className="min-h-screen bg-slate-50 text-slate-900 overflow-x-hidden">
+                    {/* Urgency Banner */}
+                    <div className="bg-red-600 text-white py-2 px-4 text-center text-sm font-medium sticky top-0 z-50">
+                        ⚡ TERBATAS! Bonus Buku "Blue Print Lulus CPNS 2026" hanya untuk 50 pendaftar pertama!
+                    </div>
+
+                    {/* Hero */}
+                    <header className="relative bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white pt-16 pb-24 px-6">
+                        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+                            <div className="space-y-6">
+                                <div className="inline-block px-4 py-1 bg-yellow-500 text-blue-900 rounded-full font-bold text-sm tracking-wider uppercase">
+                                    Batch Persiapan 2026
+                                </div>
+                                <h1 className="text-4xl md:text-6xl font-extrabold leading-tight">
+                                    TRYOUT <span className="text-yellow-400">SOAL ASLI</span> CPNS 2020-2024
+                                </h1>
+                                <p className="text-xl text-blue-100 max-w-lg">
+                                    Kuasai pola soal asli tahun sebelumnya untuk taklukkan CPNS 2026 dengan strategi ranking teratas SKD!
+                                </p>
+                                <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                                    <button className="px-8 py-4 bg-yellow-500 hover:bg-yellow-400 text-blue-900 font-bold rounded-xl shadow-lg transition-all transform hover:scale-105 text-lg">
+                                        DAFTAR SEKARANG
+                                    </button>
+                                    <div className="flex items-center gap-3 bg-blue-800/50 p-3 rounded-xl border border-blue-600/30">
+                                        <div className="text-center px-2">
+                                            <div className="font-bold text-xl">{timeLeft.hours}</div>
+                                            <div className="text-[10px] uppercase opacity-70">Jam</div>
+                                        </div>
+                                        <div className="font-bold">:</div>
+                                        <div className="text-center px-2">
+                                            <div className="font-bold text-xl">{timeLeft.minutes}</div>
+                                            <div className="text-[10px] uppercase opacity-70">Menit</div>
+                                        </div>
+                                        <div className="font-bold text-yellow-400 animate-pulse">:</div>
+                                        <div className="text-center px-2">
+                                            <div className="font-bold text-xl">{timeLeft.seconds}</div>
+                                            <div className="text-[10px] uppercase opacity-70">Detik</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="relative group">
+                                <div className="absolute -inset-4 bg-yellow-500/20 blur-2xl rounded-full group-hover:bg-yellow-500/30 transition duration-500"></div>
+                                <div className="relative bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-2xl">
+                                    <div className="bg-blue-600 rounded-lg aspect-[3/4] flex flex-col items-center justify-center p-8 text-center space-y-4 shadow-inner">
+                                        <div className="bg-yellow-400 p-3 rounded-full text-blue-900">
+                                            <Icon name="book-open" className="w-12 h-12" />
+                                        </div>
+                                        <h3 className="text-2xl font-bold">Blue Print Lulus CPNS 2026</h3>
+                                        <p className="text-sm text-blue-100 italic">"Strategi Menuju Ranking Teratas SKD"</p>
+                                        <div className="w-full h-px bg-blue-400/50 my-2"></div>
+                                        <div className="text-xs space-y-1">
+                                            <p>✓ Strategi • Blueprint • Pola Soal</p>
+                                            <p>✓ Checklist Lulus SKD</p>
+                                        </div>
+                                        <p className="text-xs mt-4 opacity-70">By Andika Saputra (Almahya)</p>
+                                    </div>
+                                    <div className="absolute -bottom-6 -right-6 bg-yellow-500 text-blue-900 p-4 rounded-2xl shadow-xl border-4 border-blue-900 rotate-3 font-black text-center">
+                                        <div className="text-sm">HANYA</div>
+                                        <div className="text-3xl">99K</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* Bonus Section */}
+                    <section className="py-12 bg-white px-6">
+                        <div className="max-w-4xl mx-auto bg-blue-50 border-2 border-dashed border-blue-300 rounded-3xl p-8 relative overflow-hidden">
+                            <div className="flex flex-col md:flex-row items-center gap-8 relative z-10">
+                                <div className="bg-white p-6 rounded-2xl shadow-md shrink-0 text-red-500">
+                                   <Icon name="gift" className="w-16 h-16" />
+                                </div>
+                                <div>
+                                    <h2 className="text-2xl font-bold text-blue-900 mb-2">BONUS EKSKLUSIF: BUKU BLUE PRINT</h2>
+                                    <p className="text-slate-600 mb-4">Dapatkan buku panduan sistem belajar "Blue Print Lulus CPNS 2026" secara GRATIS untuk mempercepat persiapanmu.</p>
+                                    <div className="inline-flex items-center gap-2 px-4 py-2 bg-red-100 text-red-700 rounded-lg font-bold">
+                                        <Icon name="users" className="w-5 h-5" />
+                                        Hanya untuk 50 Pendaftar Pertama!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Features */}
+                    <section className="py-20 px-6 max-w-6xl mx-auto">
+                        <div className="text-center mb-16">
+                            <h2 className="text-3xl font-bold text-blue-900 mb-4">Kenapa Harus Tryout Ini?</h2>
+                        </div>
+                        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                            {features.map((f, i) => (
+                                <div key={i} className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition-shadow group">
+                                    <div className="bg-blue-50 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                                        <Icon name={f.icon} className="w-8 h-8" />
+                                    </div>
+                                    <h3 className="font-bold text-xl mb-3 text-blue-900">{f.title}</h3>
+                                    <p className="text-slate-500 text-sm leading-relaxed">{f.desc}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* CTA Section */}
+                    <section className="py-20 bg-blue-900 text-white px-6">
+                        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+                            <div className="space-y-4">
+                                <h2 className="text-3xl font-bold mb-8">Cocok Untuk Kamu Yang:</h2>
+                                {["Ingin lolos CPNS 2026", "Butuh latihan soal asli & terbaru", "Mau tahu pola & tipe soal", "Persiapan matang & terarah"].map((item, i) => (
+                                    <div key={i} className="flex items-start gap-4">
+                                        <Icon name="check-circle" className="text-yellow-400 w-6 h-6 mt-1" />
+                                        <span className="text-lg">{item}</span>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="bg-white/5 p-8 rounded-3xl border border-white/10 text-center">
+                                <h3 className="text-2xl font-bold mb-6 text-yellow-400">SIAP HADAPI CPNS 2026?</h3>
+                                <div className="text-5xl font-black mb-6">99K</div>
+                                <button className="w-full py-5 bg-yellow-500 hover:bg-yellow-400 text-blue-900 font-black rounded-2xl text-xl transition-all">
+                                    DAFTAR SEKARANG
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <footer className="bg-slate-900 text-slate-400 py-12 px-6 text-center">
+                        <p className="text-sm italic text-white mb-2">Almahya Education</p>
+                        <p className="text-xs">&copy; 2026. Seluruh Hak Cipta Dilindungi.</p>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
